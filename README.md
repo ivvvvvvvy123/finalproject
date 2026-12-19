@@ -29,6 +29,7 @@ Read the vignette: [Temporal and Geographic Patterns of Waterborne Outbreaks](ht
 
 - **Project proposal:** [proposal](https://ivvvvvvvy123.github.io/finalproject/articles/proposal.html) describes the research questions, variables and planned methods.
 - **Data documentation:** see the *Reference* page of the website for descriptions of the data sets included in the package (`waterborne`, `cdcmurd`, `cdcfiremort`, `gunleg`).
+
 ## Install and reproduce
 
 ```r
