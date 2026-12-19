@@ -295,10 +295,67 @@
  0.0000  0.0000  0.0000  0.2319  0.0000 50.0000     303 </code></pre>
 </div>
 </div>
+<p>The mean number of illnesses is far above the median, so a few very large outbreaks dominate totals. The largest outbreaks are:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb13"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">water</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">arrange</span><span class="op">(</span><span class="fu">desc</span><span class="op">(</span><span class="va">illnesses</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">select</span><span class="op">(</span><span class="va">year</span>, <span class="va">state</span>, <span class="va">etiology</span>, <span class="va">illnesses</span>, <span class="va">deaths</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">slice_head</span><span class="op">(</span>n <span class="op">=</span> <span class="fl">5</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<div class="cell-output-display">
+<table class="table caption-top">
+<thead><tr class="header">
+<th style="text-align: right;">year</th>
+<th style="text-align: left;">state</th>
+<th style="text-align: left;">etiology</th>
+<th style="text-align: right;">illnesses</th>
+<th style="text-align: right;">deaths</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1993</td>
+<td style="text-align: left;">Wisconsin</td>
+<td style="text-align: left;">Cryptosporidium parvum</td>
+<td style="text-align: right;">403000</td>
+<td style="text-align: right;">50</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1987</td>
+<td style="text-align: left;">Georgia</td>
+<td style="text-align: left;">Cryptosporidium parvum</td>
+<td style="text-align: right;">13000</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">1983</td>
+<td style="text-align: left;">Pennsylvania</td>
+<td style="text-align: left;">Unknown</td>
+<td style="text-align: right;">11400</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1991</td>
+<td style="text-align: left;">Puerto Rico</td>
+<td style="text-align: left;">Unknown</td>
+<td style="text-align: right;">9847</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">1980</td>
+<td style="text-align: left;">Texas</td>
+<td style="text-align: left;">Unknown</td>
+<td style="text-align: right;">8000</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
 </section><section class="level3"><h3 id="most-common-etiologies">Most common etiologies<a class="anchor" aria-label="anchor" href="#most-common-etiologies"></a>
 </h3>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb13"><pre class="downlit sourceCode r">
+<div class="sourceCode cell-code" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">water</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">count</span><span class="op">(</span><span class="va">etiology</span>, sort <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">slice_head</span><span class="op">(</span>n <span class="op">=</span> <span class="fl">10</span><span class="op">)</span> <span class="op">|&gt;</span></span>
@@ -357,7 +414,7 @@
 </section></section><section class="level2"><h2 id="question-1-change-over-time">5. Question 1: change over time<a class="anchor" aria-label="anchor" href="#question-1-change-over-time"></a>
 </h2>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb14"><pre class="downlit sourceCode r">
+<div class="sourceCode cell-code" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">by_year</span> <span class="op">&lt;-</span> <span class="va">water</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">group_by</span><span class="op">(</span><span class="va">year</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">summarise</span><span class="op">(</span>outbreaks <span class="op">=</span> <span class="fu">n</span><span class="op">(</span><span class="op">)</span>, illnesses <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">illnesses</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>, .groups <span class="op">=</span> <span class="st">"drop"</span><span class="op">)</span></span>
@@ -374,7 +431,7 @@
 </div>
 </div>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb15"><pre class="downlit sourceCode r">
+<div class="sourceCode cell-code" id="cb16"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">ggplot</span><span class="op">(</span><span class="va">by_year</span>, <span class="fu">aes</span><span class="op">(</span><span class="va">year</span>, <span class="va">illnesses</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu">geom_line</span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu">labs</span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Year"</span>, y <span class="op">=</span> <span class="st">"Reported illnesses"</span>,</span>
@@ -388,7 +445,7 @@
 </div>
 <p>A simple count model summarizes the recent trend. It uses a quasi-Poisson regression of yearly outbreak counts on year, restricted to the most recent 15 complete years in the data.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb16"><pre class="downlit sourceCode r">
+<div class="sourceCode cell-code" id="cb17"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">last_year</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">max</a></span><span class="op">(</span><span class="va">by_year</span><span class="op">$</span><span class="va">year</span><span class="op">)</span></span>
 <span><span class="va">recent</span> <span class="op">&lt;-</span> <span class="va">by_year</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/stats/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">year</span> <span class="op">&gt;=</span> <span class="va">last_year</span> <span class="op">-</span> <span class="fl">14</span><span class="op">)</span></span>
 <span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/glm.html" class="external-link">glm</a></span><span class="op">(</span><span class="va">outbreaks</span> <span class="op">~</span> <span class="va">year</span>, data <span class="op">=</span> <span class="va">recent</span>, family <span class="op">=</span> <span class="va">quasipoisson</span><span class="op">)</span></span>
@@ -405,7 +462,7 @@
 </h2>
 <p>US Census regions are assigned from <code><a href="https://rdrr.io/r/datasets/state.html" class="external-link">datasets::state.region</a></code>. The District of Columbia and any non-state entries have no region and are labelled “Other”.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb18"><pre class="downlit sourceCode r">
+<div class="sourceCode cell-code" id="cb19"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">region_lookup</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>state <span class="op">=</span> <span class="va">state.name</span>, region <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/character.html" class="external-link">as.character</a></span><span class="op">(</span><span class="va">state.region</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">water</span> <span class="op">&lt;-</span> <span class="va">water</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">left_join</span><span class="op">(</span><span class="va">region_lookup</span>, by <span class="op">=</span> <span class="st">"state"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
@@ -462,7 +519,7 @@
 </div>
 </div>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb19"><pre class="downlit sourceCode r">
+<div class="sourceCode cell-code" id="cb20"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">ggplot</span><span class="op">(</span><span class="va">by_region</span>, <span class="fu">aes</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/reorder.factor.html" class="external-link">reorder</a></span><span class="op">(</span><span class="va">region</span>, <span class="va">outbreaks</span><span class="op">)</span>, <span class="va">outbreaks</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu">geom_col</span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu">coord_flip</span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
@@ -476,7 +533,7 @@
 </div>
 </div>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb20"><pre class="downlit sourceCode r">
+<div class="sourceCode cell-code" id="cb21"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">water</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">count</span><span class="op">(</span><span class="va">state</span>, sort <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">slice_head</span><span class="op">(</span>n <span class="op">=</span> <span class="fl">10</span><span class="op">)</span> <span class="op">|&gt;</span></span>
@@ -550,7 +607,9 @@
 <strong>Definition of waterborne.</strong> We used the primary transmission mode “Water”. Outbreaks with other primary modes that also involve water exposure are excluded.</li>
 </ul></section><section class="level2"><h2 id="conclusions">8. Conclusions<a class="anchor" aria-label="anchor" href="#conclusions"></a>
 </h2>
-<p>Summarize here, in two or three sentences, the main time trend (including the rate ratio), the regions with the most reported outbreaks, and one sentence on why reporting artefacts and missing denominators prevent conclusions about true risk.</p>
+<p>Waterborne outbreaks (primary transmission mode “Water”) are a small part of the data: 3,106 of 66,713 records (4.7%), with person-to-person (48.6%) and food (37.1%) outbreaks far more common. Among waterborne outbreaks, <em>Legionella pneumophila</em> is the most frequently identified cause (763 outbreaks), followed by unknown causes and <em>Cryptosporidium</em>. Over the most recent 15 years the number of reported outbreaks per year changed little: the estimated rate ratio is 1.034 per year (95% CI 0.997-1.073), an interval that includes 1, so there is no clear trend.</p>
+<p>By region, the North Central region reported the most outbreaks (938), followed by the South (833), the Northeast (660) and the West (648). Florida (287 outbreaks), New York and Pennsylvania (216 each) and Minnesota (204) had the most reported outbreaks of any state. Outbreak size is very skewed: the median outbreak has 9 illnesses but the mean is 210.8, and a few very large outbreaks (see the table in Section 4) dominate the regional totals of illnesses. Median outbreak size is lower in the South (5) and North Central (8) than in the Northeast (13) and West (13.5).</p>
+<p>These patterns describe reported outbreaks only. Changes in surveillance systems and state reporting practices, together with the lack of population denominators, mean that the differences over time and between regions cannot be read as differences in true risk.</p>
 </section><script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);

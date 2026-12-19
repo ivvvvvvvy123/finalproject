@@ -146,6 +146,26 @@ summary(water$deaths)
        Min. 1st Qu.  Median    Mean 3rd Qu.    Max.     NAs
      0.0000  0.0000  0.0000  0.2319  0.0000 50.0000     303 
 
+The mean number of illnesses is far above the median, so a few very
+large outbreaks dominate totals. The largest outbreaks are:
+
+``` r
+
+water |>
+  arrange(desc(illnesses)) |>
+  select(year, state, etiology, illnesses, deaths) |>
+  slice_head(n = 5) |>
+  knitr::kable()
+```
+
+| year | state        | etiology               | illnesses | deaths |
+|-----:|:-------------|:-----------------------|----------:|-------:|
+| 1993 | Wisconsin    | Cryptosporidium parvum |    403000 |     50 |
+| 1987 | Georgia      | Cryptosporidium parvum |     13000 |      0 |
+| 1983 | Pennsylvania | Unknown                |     11400 |      0 |
+| 1991 | Puerto Rico  | Unknown                |      9847 |      0 |
+| 1980 | Texas        | Unknown                |      8000 |      0 |
+
 ### Most common etiologies
 
 ``` r
@@ -306,7 +326,26 @@ denominators are not part of this dataset.
 
 ## 8. Conclusions
 
-Summarize here, in two or three sentences, the main time trend
-(including the rate ratio), the regions with the most reported
-outbreaks, and one sentence on why reporting artefacts and missing
-denominators prevent conclusions about true risk.
+Waterborne outbreaks (primary transmission mode “Water”) are a small
+part of the data: 3,106 of 66,713 records (4.7%), with person-to-person
+(48.6%) and food (37.1%) outbreaks far more common. Among waterborne
+outbreaks, *Legionella pneumophila* is the most frequently identified
+cause (763 outbreaks), followed by unknown causes and *Cryptosporidium*.
+Over the most recent 15 years the number of reported outbreaks per year
+changed little: the estimated rate ratio is 1.034 per year (95% CI
+0.997-1.073), an interval that includes 1, so there is no clear trend.
+
+By region, the North Central region reported the most outbreaks (938),
+followed by the South (833), the Northeast (660) and the West (648).
+Florida (287 outbreaks), New York and Pennsylvania (216 each) and
+Minnesota (204) had the most reported outbreaks of any state. Outbreak
+size is very skewed: the median outbreak has 9 illnesses but the mean is
+210.8, and a few very large outbreaks (see the table in Section 4)
+dominate the regional totals of illnesses. Median outbreak size is lower
+in the South (5) and North Central (8) than in the Northeast (13) and
+West (13.5).
+
+These patterns describe reported outbreaks only. Changes in surveillance
+systems and state reporting practices, together with the lack of
+population denominators, mean that the differences over time and between
+regions cannot be read as differences in true risk.
