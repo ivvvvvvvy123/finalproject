@@ -1,0 +1,160 @@
+---
+title: "Sleep Duration and Depressive Symptoms in US Adults (NHANES)"
+author: "Yixuan Xin"
+format: html
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, warning = FALSE, message = FALSE, fig.width = 7, fig.height = 4)
+library(NHANES)
+library(dplyr)
+library(ggplot2)
+```
+
+## 1. Investigative objectives
+
+**Primary question.** Among US adults, is self-reported sleep duration associated with the frequency of depressive symptoms?
+
+**Secondary question.** Is being physically active associated with self-reported sleep trouble?
+
+Both questions are associational. The study is observational and the analysis makes no causal claims.
+
+## 2. Data provenance
+
+- **Source:** the National Health and Nutrition Examination Survey (NHANES), run by the US CDC National Center for Health Statistics (NCHS), https://www.cdc.gov/nchs/nhanes/.
+- **Access:** the `NHANES` R package (data frame `NHANES`), which contains the 2009-2010 and 2011-2012 survey cycles.
+- **Sampling note:** per the package documentation, the 10,000-row `NHANES` data frame was resampled from the raw survey so it can be treated approximately as a simple random sample of the US population. Survey weights are therefore not used here. This is a simplification and is listed under limitations. The `NHANESraw` data frame keeps the original design variables.
+- **Variables used**
+
+| Variable | Meaning | Role |
+|---|---|---|
+| `SleepHrsNight` | self-reported usual hours of sleep on weekdays or workdays | exposure |
+| `Depressed` | self-reported number of days feeling down, depressed or hopeless (None, Several, Most) | outcome (Q1) |
+| `PhysActive` | participates in moderate or vigorous sports or fitness activity (Yes/No) | exposure (Q2) |
+| `SleepTrouble` | told a doctor or health professional of trouble sleeping (Yes/No) | outcome (Q2) |
+| `Age`, `Gender`, `BMI` | demographics and body mass index | confounders |
+
+Confounders were chosen on subject-matter grounds before looking at the data: age, gender and BMI are all related to sleep habits and to depression.
+
+## 3. Analytic sample and missingness
+
+```{r sample}
+dat <- NHANES |>
+  filter(Age >= 18) |>
+  select(ID, Age, Gender, BMI, SleepHrsNight, SleepTrouble, Depressed, PhysActive)
+
+n_adults <- nrow(dat)
+n_adults
+```
+
+Missingness in each variable among the `r n_adults` adults:
+
+```{r missing}
+miss <- sapply(dat, function(x) mean(is.na(x)))
+miss_df <- data.frame(variable = names(miss), pct_missing = round(100 * miss, 1))
+knitr::kable(miss_df, row.names = FALSE)
+```
+
+For Question 1 we use complete cases on sleep, depression, age, gender and BMI. For Question 2 we use complete cases on physical activity, sleep trouble, age, gender and BMI. Complete-case analysis assumes that missingness is unrelated to the outcome given the covariates. That assumption is not checked here (see limitations).
+
+```{r variables}
+q1 <- dat |>
+  filter(!is.na(SleepHrsNight), !is.na(Depressed), !is.na(BMI)) |>
+  mutate(
+    sleep_cat = cut(SleepHrsNight, breaks = c(0, 5, 6, 8, 24),
+                    labels = c("<=5 h", "6 h", "7-8 h", ">=9 h")),
+    sleep_cat = relevel(sleep_cat, ref = "7-8 h"),
+    any_dep = as.integer(Depressed %in% c("Several", "Most"))
+  )
+nrow(q1)
+```
+
+Sleep duration is grouped so that 7-8 hours, the commonly recommended range, is the reference group. The binary outcome `any_dep` is 1 if the person reports depressive feelings on several days or most days.
+
+## 4. Descriptive statistics
+
+```{r desc-sleep}
+summary(q1$SleepHrsNight)
+q1 |>
+  count(Depressed) |>
+  mutate(pct = round(100 * n / sum(n), 1)) |>
+  knitr::kable()
+```
+
+```{r desc-table}
+q1 |>
+  group_by(sleep_cat) |>
+  summarise(n = n(),
+            mean_age = round(mean(Age), 1),
+            mean_BMI = round(mean(BMI), 1),
+            pct_female = round(100 * mean(Gender == "female"), 1),
+            pct_any_dep = round(100 * mean(any_dep), 1)) |>
+  knitr::kable()
+```
+
+```{r plot1}
+q1 |>
+  count(sleep_cat, Depressed) |>
+  group_by(sleep_cat) |>
+  mutate(prop = n / sum(n)) |>
+  ggplot(aes(sleep_cat, prop, fill = Depressed)) +
+  geom_col() +
+  labs(x = "Usual sleep duration", y = "Proportion",
+       title = "Depressive symptom frequency by sleep duration")
+```
+
+## 5. Question 1: sleep duration and depressive symptoms
+
+A logistic regression models the odds of reporting any depressive symptoms, adjusted for age, gender and BMI.
+
+```{r model1}
+m1 <- glm(any_dep ~ sleep_cat + Age + Gender + BMI, data = q1, family = binomial)
+est <- cbind(OR = coef(m1), confint.default(m1))
+res1 <- data.frame(term = rownames(est), round(exp(est), 2), row.names = NULL)
+names(res1) <- c("term", "OR", "lower95", "upper95")
+knitr::kable(res1)
+```
+
+```{r forest1}
+res1 |>
+  filter(grepl("sleep_cat", term)) |>
+  ggplot(aes(OR, term)) +
+  geom_point() +
+  geom_errorbarh(aes(xmin = lower95, xmax = upper95), height = 0.2) +
+  geom_vline(xintercept = 1, linetype = 2) +
+  labs(x = "Adjusted odds ratio (reference: 7-8 h)", y = NULL)
+```
+
+**Interpretation.** Read the odds ratios against the reference group of 7-8 hours. An interval that stays above 1 suggests higher odds of depressive symptoms in that sleep group. (Fill in your numbers after running the code.)
+
+## 6. Question 2: physical activity and sleep trouble
+
+```{r model2}
+q2 <- dat |>
+  filter(!is.na(PhysActive), !is.na(SleepTrouble), !is.na(BMI)) |>
+  mutate(trouble = as.integer(SleepTrouble == "Yes"))
+
+q2 |>
+  group_by(PhysActive) |>
+  summarise(n = n(), pct_sleep_trouble = round(100 * mean(trouble), 1)) |>
+  knitr::kable()
+
+m2 <- glm(trouble ~ PhysActive + Age + Gender + BMI, data = q2, family = binomial)
+est2 <- cbind(OR = coef(m2), confint.default(m2))
+res2 <- data.frame(term = rownames(est2), round(exp(est2), 2), row.names = NULL)
+names(res2) <- c("term", "OR", "lower95", "upper95")
+knitr::kable(res2)
+```
+
+## 7. Limitations
+
+- **Observational and cross-sectional.** Sleep and depression are measured at the same time, so the direction of any association is unknown. Depression can shorten or lengthen sleep as well as the reverse.
+- **Self-report.** Sleep duration, depressive symptoms and physical activity are all self-reported and may be misreported. Sleep trouble records whether a person has told a health professional, not a clinical measure.
+- **Missing data.** Some variables have noticeable missingness, and complete-case analysis may be biased if missingness depends on the outcome.
+- **Survey design.** The analysis treats the resampled data as a simple random sample and ignores survey weights, strata and clusters. Standard errors and population-level claims should be interpreted with that in mind.
+- **Residual confounding.** Other factors such as income, medication use, shift work and chronic disease are not adjusted for.
+- **Coarse outcome.** Collapsing Several and Most into "any" loses information on severity.
+
+## 8. Conclusions
+
+Summarize here, in two or three sentences, what the adjusted odds ratios show for short and long sleepers relative to 7-8 hours, and what they show for physical activity and sleep trouble, followed by one sentence on why the limitations prevent causal interpretation.

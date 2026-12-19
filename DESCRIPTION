@@ -10,11 +10,11 @@ Authors@R:
 Description: An R package developed for the BST260 final project.
     Provides data and functions for statistical analysis.
 Depends: R (>= 4.5.0)
-Suggests: knitr, testthat, rmarkdown, pkgdown
+Suggests: knitr, testthat, rmarkdown, pkgdown, quarto, NHANES, dplyr, tidyr, ggplot2, jsonlite
 License: Artistic-2.0
 VignetteBuilder: quarto
 Encoding: UTF-8
-URL: https://github.com/ivvvvvvvy123
+URL: https://ivvvvvvvy123.github.io/finalproject, https://github.com/ivvvvvvvy123/finalproject
 BugReports: https://github.com/ivvvvvvvy123/finalproject/issues
 Config/roxygen2/version: 8.1.1
 Roxygen: list(markdown=TRUE)

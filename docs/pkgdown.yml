@@ -3,8 +3,11 @@ pkgdown: 2.2.1
 pkgdown_sha: ~
 articles:
   instructions: instructions.html
+  nhanes_sleep: nhanes_sleep.html
+  proposal: proposal.html
   stubs: stubs.html
-last_built: 2026-11-17T02:42Z
+  waterborne_trends: waterborne_trends.html
+last_built: 2026-12-19T03:02Z
 urls:
-  reference: https://github.com/vjcitn/bst260project-template/reference
-  article: https://github.com/vjcitn/bst260project-template/articles
+  reference: https://ivvvvvvvy123.github.io/finalproject/reference
+  article: https://ivvvvvvvy123.github.io/finalproject/articles

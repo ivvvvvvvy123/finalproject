@@ -8,67 +8,51 @@ author: "Yixuan Xin"
 
 ## Project Overview
 
-This project will develop an R package and a publicly accessible pkgdown website containing two reproducible analytical vignettes. The analyses will focus on sleep-related health indicators from NHANES and waterborne disease outbreak surveillance data from the CDC.
+This project develops an R package, `finalproject`, and a public pkgdown website with two reproducible analytical vignettes. The first uses NHANES data to study sleep and depressive symptoms in US adults. The second uses CDC outbreak surveillance data to describe reported waterborne disease outbreaks over time and across US regions.
 
-## Vignette 1: Sleep Health and Lifestyle Factors in US Adults
+## Vignette 1: Sleep Duration and Depressive Symptoms in US Adults
 
-**Data Source:** National Health and Nutrition Examination Survey (NHANES), distributed through the `NHANES` R package.
+**Data source:** National Health and Nutrition Examination Survey (NHANES), distributed through the `NHANES` R package (2009-2010 and 2011-2012 cycles).
 
-### Research Questions
+**Research question.** Among US adults, is self-reported sleep duration associated with having depressive symptoms?
 
-1.  Is self-reported sleep duration associated with depressive symptom frequency among US adults?
+A secondary question asks whether physical activity is associated with self-reported sleep trouble.
 
-2.  Is physical activity associated with self-reported sleep trouble?
+**Unit of analysis and population.** The unit is an individual survey participant. The population is US adults aged 18 years and older who have the relevant variables recorded.
 
-### Proposed Methods
+**Exposure.** `SleepHrsNight`, usual hours of sleep on weekdays or workdays, grouped into four categories: 5 hours or fewer, 6 hours, 7-8 hours (reference), and 9 hours or more. Participants with missing sleep hours are excluded from this analysis (complete-case approach), and the amount of missingness is reported.
 
-The analysis will focus on adults aged 18 years and older. Variables of interest include sleep duration, depressive symptoms, physical activities, sleep trouble, age, gender, and BMI.
+**Outcome.** `Depressed`, the self-reported frequency of feeling down, depressed or hopeless (None, Several days, Most days). It is collapsed to a binary outcome, any depressive symptoms (Several or Most days) versus none, which makes the outcome categorical.
 
-We will examine missingness, calculate descriptive statistics, and visualize sleep patterns across demographic and lifestyle groups.
+**Confounders.** Chosen from subject-matter reasoning before looking at the data: age, gender and body mass index (BMI), each plausibly related to both sleep habits and depression.
 
-Associations will be explored using appropriate regression models. For binary outcomes, logistic regression will be considered, with adjustment for age, gender, and BMI.
-The waterborne outbreak dataset contains 66,713 records and 23 variables. We will convert the nested list structure into a data frame, clean numeric variables such as year and illnesses, and assess reporting completeness before analysis.
+**Methods.** Descriptive statistics and missingness summaries, graphical comparisons across sleep groups, and a logistic regression adjusted for the confounders above. The results are reported as adjusted odds ratios with 95% confidence intervals. The secondary question uses the same approach, with physical activity as the exposure and sleep trouble as the outcome.
 
-### Limitations
+**Limitations.** NHANES is observational and cross-sectional, so the direction of association is unknown. Sleep, depressive symptoms and physical activity are self-reported. Complete-case analysis may be biased, and the resampled `NHANES` data frame is treated as a simple random sample, so survey weights are not used. The analysis makes no causal claims.
 
-NHANES is observational, and the measures of sleep, depressive symptoms, and physical activity rely on self-reporting. Missing data, potential confounding, and survey sampling considerations may affect interpretation. The analysis will not make causal claims.
+## Vignette 2: Temporal and Geographic Patterns of Waterborne Disease Outbreaks
 
-## Vignette 2: Geographic and Temporal Patterns of Waterborne Disease Outbreaks
+**Data source:** CDC enteric disease outbreak surveillance data retrieved from the data.cdc.gov API and stored as `waterborne` in the `finalproject` package.
 
-**Data Source:** CDC waterborne disease surveillance data included in the `finalproject` R package.
+**Research questions.**
 
-### Research Questions
+1. How has the number of reported waterborne outbreaks changed over time?
+2. Do reported outbreaks differ across US regions?
 
-1.  How do reported waterborne disease outbreaks vary over time?
+**Unit of analysis and population.** The unit is a reported outbreak. The population is outbreaks reported to CDC in the United States whose primary transmission mode is water.
 
-2.  Are there geographic differences in reported outbreak patterns across the United States?
+**Data preparation.** The data are a list of 66,713 records with a varying set of fields. They will be converted to a data frame by extracting year, month, state, transmission mode, etiology, illnesses and deaths, converting numeric fields from text, and documenting missingness.
 
-### Proposed Methods
+**Measures.** The main measures are the number of reported outbreaks per year, the number of reported illnesses, and counts by US Census region (from `state.region`). Etiology is described as supporting information.
 
-We will inspect the dataset structure, document variable definitions and data provenance, and assess missingness.
+**Methods.** Descriptive statistics, time-series plots, regional tables and bar charts, and a quasi-Poisson regression of yearly outbreak counts on year over the most recent 15 years.
 
-Descriptive statistics will summarize reported outbreaks by year and geographic region where these variables are available. Visualizations will illustrate temporal trends and geographic differences.
-
-The waterborne outbreak dataset contains 66,713 records and 23 variables. We will convert the nested list structure into a data frame, clean numeric variables such as year and illnesses, and assess reporting completeness before analysis.
-
-Additional exploratory comparisons may be conducted depending on the available variables and reporting coverage.
-
-### Limitations
-
-Surveillance data may be affected by underreporting, inconsistent reporting practices, and changes in surveillance systems over time. Reported outbreaks may not represent the true incidence of waterborne disease.
+**Limitations.** The data capture reported outbreaks, not true incidence, and reporting systems and practices have changed over time. States differ in reporting capacity, and no population denominators are available, so counts are not rates. The analysis is descriptive.
 
 ## Expected Deliverables
 
-The final project will include:
-
-- A valid R package named `finalproject`.
-
-- A publicly accessible pkgdown website hosted through GitHub Pages.
-
-- Two analytical vignettes using different datasets.
-
-- Documentation of data provenance, descriptive statistics, research objectives, findings, and limitations.
-
-- Reproducible R code supporting the analyses.
-
-The project will emphasize transparent analysis, reproducibility, and scientifically appropriate interpretation.
+- A valid R package named `finalproject`.
+- A public pkgdown website hosted through GitHub Pages.
+- Two analytical vignettes using two different datasets.
+- Documentation of data provenance, descriptive statistics, investigative objectives, findings and limitations.
+- Reproducible R code supporting all analyses.
