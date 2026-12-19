@@ -1,17 +1,17 @@
 # Temporal and Geographic Patterns of Reported Waterborne Disease Outbreaks (CDC)
 
-## 1. Investigative objectives
+## 1. Objectives
 
 1.  How has the number of reported waterborne disease outbreaks changed
     over time?
 2.  Do reported outbreaks, and the illnesses they cause, differ across
     US regions?
 
-These are descriptive questions about *reported* outbreaks. The data
-cannot estimate the true incidence of disease, and the analysis makes no
-causal claims.
+These are descriptive questions about *reported* outbreaks. The data is
+not able to estimate the true incidence of disease, and the analysis
+makes no causal claims.
 
-## 2. Data provenance
+## 2. Data
 
 - **Source:** the US CDC enteric disease outbreak surveillance data on
   data.cdc.gov, retrieved through the CDC Socrata API
@@ -44,23 +44,18 @@ numeric columns are converted explicitly.
 ``` r
 
 data("waterborne", package = "finalproject")
-
 fields <- c("year", "month", "state", "primary_mode", "etiology",
             "illnesses", "deaths", "water_exposure", "water_type")
-
 get_field <- function(rec, nm) {
   v <- rec[[nm]]
   if (is.null(v)) NA_character_ else as.character(v)[1]
 }
-
 wb <- as.data.frame(
   lapply(setNames(fields, fields), function(nm) vapply(waterborne, get_field, character(1), nm = nm)),
   stringsAsFactors = FALSE
 )
-
 wb <- wb |>
   mutate(across(c(year, month, illnesses, deaths), ~ suppressWarnings(as.integer(.x))))
-
 dim(wb)
 ```
 
@@ -233,7 +228,7 @@ round(est, 3)
                   1.034               0.997               1.073 
 
 A rate ratio below 1 would mean fewer reported outbreaks per year. This
-describes reporting, not necessarily occurrence (see limitations).
+describes reporting, not necessarily occurrence.
 
 ## 6. Question 2: geographic differences
 
@@ -320,9 +315,6 @@ denominators are not part of this dataset.
 - **Missing and coded fields.** Some fields (such as etiology and
   illnesses) have missing values. All variables arrived as text and were
   converted, and any value that failed to convert became `NA`.
-- **Definition of waterborne.** We used the primary transmission mode
-  “Water”. Outbreaks with other primary modes that also involve water
-  exposure are excluded.
 
 ## 8. Conclusions
 
@@ -344,8 +336,3 @@ size is very skewed: the median outbreak has 9 illnesses but the mean is
 dominate the regional totals of illnesses. Median outbreak size is lower
 in the South (5) and North Central (8) than in the Northeast (13) and
 West (13.5).
-
-These patterns describe reported outbreaks only. Changes in surveillance
-systems and state reporting practices, together with the lack of
-population denominators, mean that the differences over time and between
-regions cannot be read as differences in true risk.

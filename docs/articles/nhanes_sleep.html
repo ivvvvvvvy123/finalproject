@@ -71,12 +71,11 @@
 
 
 
-    <section class="level2"><h2 id="investigative-objectives">1. Investigative objectives<a class="anchor" aria-label="anchor" href="#investigative-objectives"></a>
+    <section class="level2"><h2 id="objectives">1. Objectives<a class="anchor" aria-label="anchor" href="#objectives"></a>
 </h2>
 <p><strong>Primary question.</strong> Among US adults, is self-reported sleep duration associated with the frequency of depressive symptoms?</p>
-<p><strong>Secondary question.</strong> Is being physically active associated with self-reported sleep trouble?</p>
-<p>Both questions are associational. The study is observational and the analysis makes no causal claims.</p>
-</section><section class="level2"><h2 id="data-provenance">2. Data provenance<a class="anchor" aria-label="anchor" href="#data-provenance"></a>
+<p><strong>Secondary question.</strong> Is being physically active associated with self-reported sleep trouble? （observational and associational)</p>
+</section><section class="level2"><h2 id="data">2. Data<a class="anchor" aria-label="anchor" href="#data"></a>
 </h2>
 <ul>
 <li>
@@ -84,7 +83,7 @@
 <li>
 <strong>Access:</strong> the <code>NHANES</code> R package (data frame <code>NHANES</code>), which contains the 2009-2010 and 2011-2012 survey cycles.</li>
 <li>
-<strong>Sampling note:</strong> per the package documentation, the 10,000-row <code>NHANES</code> data frame was resampled from the raw survey so it can be treated approximately as a simple random sample of the US population. Survey weights are therefore not used here. This is a simplification and is listed under limitations. The <code>NHANESraw</code> data frame keeps the original design variables.</li>
+<strong>Sampling:</strong> per the package documentation, the 10,000-row <code>NHANES</code> data frame was resampled from the raw survey so it can be treated approximately as a simple random sample of the US population. Thus, the survey weights are not used here. This is a simplification and is listed under limitations. The <code>NHANESraw</code> data frame keeps the original design variables.</li>
 <li><strong>Variables used</strong></li>
 </ul>
 <table class="table caption-top">
@@ -192,7 +191,7 @@
 </table>
 </div>
 </div>
-<p>For Question 1 we use complete cases on sleep, depression, age, gender and BMI. For Question 2 we use complete cases on physical activity, sleep trouble, age, gender and BMI. Complete-case analysis assumes that missingness is unrelated to the outcome given the covariates. That assumption is not checked here (see limitations).</p>
+<p>For Question 1 we use complete cases on sleep, depression, age, gender and BMI. For Question 2 we use complete cases on physical activity, sleep trouble, age, gender and BMI. Complete-case analysis assumes that missingness is unrelated to the outcome given the covariates.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">q1</span> <span class="op">&lt;-</span> <span class="va">dat</span> <span class="op">|&gt;</span></span>
@@ -405,7 +404,7 @@
 </div>
 </div>
 </div>
-<p><strong>Interpretation.</strong> The analysis includes 6609 adults. Compared with adults who sleep 7-8 hours, those who sleep 5 hours or less have about 2.5 times the odds of reporting depressive symptoms (adjusted OR 2.54, 95% CI 2.14-3.01). Adults who sleep 6 hours have 1.77 times the odds (1.53-2.04), and those who sleep 9 hours or more have 1.55 times the odds (1.24-1.94). All three intervals lie well above 1. The pattern is therefore U-shaped: the odds are highest for the shortest sleepers, and long sleepers also differ from the reference group, though less strongly. Men have lower odds of reporting depressive symptoms than women (OR 0.67, 0.59-0.76), higher BMI is associated with slightly higher odds (OR 1.02 per unit, 1.01-1.03), and age shows no clear association (OR 1.00).</p>
+<p><strong>Interpretation.</strong> The analysis includes 6609 adults. Compared with adults who sleep 7-8 hours, those who sleep 5 hours or less have about 2.5 times the odds of reporting depressive symptoms (adjusted OR 2.54, 95% CI 2.14-3.01). Adults who sleep 6 hours have 1.77 times the odds (1.53-2.04), and those who sleep 9 hours or more have 1.55 times the odds (1.24-1.94). All three intervals lie well above 1. The odds are highest for the shortest sleepers, and long sleepers also differ from the reference group, though less strongly. Men have lower odds of reporting depressive symptoms than women (OR 0.67, 0.59-0.76), higher BMI is associated with slightly higher odds (OR 1.02 per unit, 1.01-1.03), and age shows no clear association (OR 1.00).</p>
 </section><section class="level2"><h2 id="question-2-physical-activity-and-sleep-trouble">6. Question 2: physical activity and sleep trouble<a class="anchor" aria-label="anchor" href="#question-2-physical-activity-and-sleep-trouble"></a>
 </h2>
 <div class="cell">
