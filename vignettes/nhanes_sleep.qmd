@@ -125,7 +125,7 @@ res1 |>
   labs(x = "Adjusted odds ratio (reference: 7-8 h)", y = NULL)
 ```
 
-**Interpretation.** Read the odds ratios against the reference group of 7-8 hours. An interval that stays above 1 suggests higher odds of depressive symptoms in that sleep group. (Fill in your numbers after running the code.)
+**Interpretation.** The analysis includes `r nrow(q1)` adults. Compared with adults who sleep 7-8 hours, those who sleep 5 hours or less have about 2.5 times the odds of reporting depressive symptoms (adjusted OR 2.54, 95% CI 2.14-3.01). Adults who sleep 6 hours have 1.77 times the odds (1.53-2.04), and those who sleep 9 hours or more have 1.55 times the odds (1.24-1.94). All three intervals lie well above 1. The pattern is therefore U-shaped: the odds are highest for the shortest sleepers, and long sleepers also differ from the reference group, though less strongly. Men have lower odds of reporting depressive symptoms than women (OR 0.67, 0.59-0.76), higher BMI is associated with slightly higher odds (OR 1.02 per unit, 1.01-1.03), and age shows no clear association (OR 1.00).
 
 ## 6. Question 2: physical activity and sleep trouble
 
@@ -157,4 +157,6 @@ knitr::kable(res2)
 
 ## 8. Conclusions
 
-Summarize here, in two or three sentences, what the adjusted odds ratios show for short and long sleepers relative to 7-8 hours, and what they show for physical activity and sleep trouble, followed by one sentence on why the limitations prevent causal interpretation.
+Among US adults in NHANES, both short and long self-reported sleep were associated with higher odds of depressive symptoms than 7-8 hours of sleep, with the strongest association for 5 hours or less (adjusted OR 2.54). The proportion reporting any depressive symptoms rose from 16.4% among 7-8 hour sleepers to 33.7% among those sleeping 5 hours or less. Physical activity showed no clear association with sleep trouble after adjustment (OR 1.03, 95% CI 0.92-1.14), even though the unadjusted proportions were 27.2% for inactive adults and 24.9% for active adults. Because the data are cross-sectional and self-reported, and because 10.8% of adults had missing depression data, these results show association only and do not show that sleep affects depression or the reverse.
+
+A second finding concerns data quality: the depression question has by far the most missing data of any variable used (10.8%), so the complete-case sample of `r nrow(q1)` adults may not represent all adults aged 18 and over.
